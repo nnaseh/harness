@@ -1,0 +1,33 @@
+# Agent Harness Configuration
+# Full-Surface Day-1 Architecture, Flag-Gated Activation
+
+[limits]
+max_retries = 2
+stage_timeout_sec = 300
+max_verify_chars = 1200
+
+[agents]
+# Command templates using {prompt_file} (shell-quoted automatically by harness.py).
+# Detected locally installed CLIs: opencode, claude, codex, agy.
+# Verify non-interactive and auto-approval flags (e.g., --permission-mode, --full-auto, --mode)
+# for your local CLI versions and sandbox settings before running live builds.
+local_fast = "opencode run -f {prompt_file} 'Execute all instructions in the attached prompt file.'"
+frontier = "claude -p < {prompt_file}"
+reviewer = "codex exec - < {prompt_file}"
+# Alternative backend example:
+# agy = "agy -p < {prompt_file}"
+
+[kev]
+enabled = true
+shadow_mode = true
+endpoint = "http://127.0.0.1:8000/v1/systemone"
+timeout_sec = 5
+
+[gates]
+holdout_dir = "../wiki-holdouts"
+run_holdouts = false
+run_app_driver = false
+run_bombadil = false
+run_statechart = false
+# Hardcoded OFF in harness.py — human approval is always required to merge.
+auto_merge = false

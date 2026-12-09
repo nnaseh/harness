@@ -1,0 +1,13 @@
+# Harness per-run artifacts (specs, previews, prompts, packets, Kev logs)
+_harness/runs/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS metadata
+.DS_Store
